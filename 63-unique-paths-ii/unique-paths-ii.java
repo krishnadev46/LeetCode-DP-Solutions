@@ -6,10 +6,7 @@ class Solution {
 
                 if(grid[i][j] == 1) {
                     dp[i][j] = 0;
-                    continue;
-                }
-
-                if(i == 0 && j == 0) {
+                }else if(i == 0 && j == 0) {
                     dp[i][j] = 1;
                 }else{
                 int up = 0;
