@@ -1,0 +1,27 @@
+class Solution {
+    int fun(int[][] grid,int[][] dp,int m,int n){
+        
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(i==0&&j==0){
+                    dp[0][0]=grid[0][0];
+                }
+                else{
+                int left=Integer.MAX_VALUE;
+                int down=Integer.MAX_VALUE;
+                if(j>0)left=dp[i][j-1];
+                if(i>0)down=dp[i-1][j];
+                dp[i][j]=grid[i][j]+Math.min(left,down);
+            }
+        }
+        }
+        return dp[m-1][n-1];
+    }
+    public int minPathSum(int[][] grid) {
+
+        int m=grid.length;
+        int n=grid[0].length;
+        int[][] dp=new int[m][n];
+        return fun(grid,dp,m,n);
+    }
+}
