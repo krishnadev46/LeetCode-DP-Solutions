@@ -35,7 +35,7 @@ class Solution {
                 dp[i][j] = -1;
             }
         }
-
+      
         return fun(obstacleGrid, dp, m-1, n-1);
     }
 }
