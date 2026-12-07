@@ -1,7 +1,5 @@
 class Solution {
     int fun(int[][] grid,int[][] dp,int m,int n,int i,int j){
-     //if(j<0 || j>=n) return Integer.MAX_VALUE;
-
       if(i==m-1){
         return grid[i][j];
       }
