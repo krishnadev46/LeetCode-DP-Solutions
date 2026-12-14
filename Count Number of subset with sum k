@@ -1,0 +1,31 @@
+class Solution {
+    static int fun(int[][] dp,int[] arr,int target,int i){
+      
+      if(i == 0) {
+          if(target == 0 && arr[0] == 0) return 2;
+
+          if(target == 0 || arr[0] == target) return 1;
+
+          return 0;
+      }
+         if(dp[i][target]!=-1){
+             return dp[i][target];
+         }
+        int pick=0;
+        if(arr[i]<=target){pick=fun(dp,arr,target-arr[i],i-1);
+        }
+        int not_pick=fun(dp,arr,target,i-1);
+        dp[i][target]=pick+not_pick;
+        
+        return dp[i][target];
+    }
+    static int perfectSum(int[] arr, int target) {
+        int[][] dp=new int[arr.length][target+1];
+        for(int i=0;i<arr.length;i++){
+            for(int j=0;j<=target;j++){
+                dp[i][j]=-1;
+            }
+        }
+        return fun(dp,arr,target,arr.length-1);
+     }
+}
