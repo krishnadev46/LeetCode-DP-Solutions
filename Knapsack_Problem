@@ -1,0 +1,47 @@
+public class Knapsack {
+
+    static int fun(int[] wt, int[] val, int i, int beg_weight, int[][] dp) {
+
+        if(i == 0) {
+            if(wt[0] <= beg_weight) {
+                return val[0];
+            }
+            return 0;
+        }
+
+        if(dp[i][beg_weight] != -1) {
+            return dp[i][beg_weight];
+        }
+
+        int pick = Integer.MIN_VALUE;
+
+        if(wt[i] <= beg_weight) {
+            pick = val[i] + fun(wt, val, i-1,
+                                beg_weight-wt[i], dp);
+        }
+
+        int not_pick = fun(wt, val, i-1, beg_weight, dp);
+
+        return dp[i][beg_weight] = Math.max(pick, not_pick);
+    }
+
+    public static void main(String[] args) {
+
+        int[] wt = {3,4,5};
+        int[] val = {30,50,60};
+
+        int capacity = 8;
+
+        int[][] dp = new int[wt.length][capacity+1];
+
+        for(int i=0; i<wt.length; i++) {
+            for(int j=0; j<=capacity; j++) {
+                dp[i][j] = -1;
+            }
+        }
+
+        int profit = fun(wt, val, wt.length-1, capacity, dp);
+
+        System.out.println(profit);
+    }
+}
